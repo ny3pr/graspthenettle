@@ -35,8 +35,9 @@ const steps = [
             {...(a.bookingUrl.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
           >
             {a.bookingLabel}
+            {a.bookingUrl.startsWith('http') && <span class="sr-only"> (opens in a new tab)</span>}
           </a>
-          <a class="ig" href={a.instagram} target="_blank" rel="noopener noreferrer">{a.handle}</a>
+          <a class="ig" href={a.instagram} target="_blank" rel="noopener noreferrer">{a.handle}<span class="sr-only"> (opens in a new tab)</span></a>
         </div>
       ))}
     </div>
@@ -46,11 +47,11 @@ const steps = [
 <footer>
   <div class="wrap row">
     <p>
-      <strong>{studio.name}</strong> · <a href={studio.mapUrl} target="_blank" rel="noopener noreferrer">{studio.address}</a>
+      <strong>{studio.name}</strong> · <a href={studio.mapUrl} target="_blank" rel="noopener noreferrer">{studio.address}<span class="sr-only"> (opens in a new tab)</span></a>
     </p>
     <p>Tue to Sat, 11am to 6pm</p>
     <p>
-      <a href={studio.instagram} target="_blank" rel="noopener noreferrer">@graspthenettle.tattoo</a>
+      <a href={studio.instagram} target="_blank" rel="noopener noreferrer">@graspthenettle.tattoo<span class="sr-only"> (opens in a new tab)</span></a>
     </p>
     <p class="small">© {new Date().getFullYear()} {studio.name}</p>
   </div>
@@ -140,6 +141,7 @@ const steps = [
   footer {
     background: var(--brown);
     color: var(--cream);
+    --focus: var(--cream);
     padding-block: 2rem;
     border-top: 2px solid var(--brown);
   }
@@ -151,6 +153,10 @@ const steps = [
   }
   footer p {
     margin: 0;
+  }
+  footer a {
+    display: inline-block;
+    padding-block: 0.2rem;
   }
   footer .small {
     opacity: 0.7;

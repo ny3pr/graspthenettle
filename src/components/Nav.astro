@@ -82,13 +82,15 @@ const links = [
     text-decoration: none;
     font-size: 1.05rem;
     position: relative;
+    display: inline-block;
+    padding-block: 0.35rem;
   }
   nav a::after {
     content: '';
     position: absolute;
     left: 0;
     right: 0;
-    bottom: -3px;
+    bottom: 0;
     height: 2px;
     background: var(--rust);
     transform: scaleX(0);
