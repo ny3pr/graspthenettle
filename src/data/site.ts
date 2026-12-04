@@ -56,7 +56,7 @@ export const artists: Artist[] = [
     handle: '@rodrigops_tattoos',
     style: 'Blackwork · vegan tattoo',
     blurb:
-      'Dense, engraving-inspired blackwork: statues, architecture, thorns and mythology, with the occasional flash of red. Large pieces and repeatable designs available, using vegan materials.',
+      'Blackwork in the style of old engravings: statues, architecture, thorns and mythology, sometimes with a touch of red. Large pieces and repeatable designs, using vegan materials.',
     specialities: ['Blackwork', 'Large pieces', 'Repeatable designs', 'Freehand'],
     instagram: 'https://www.instagram.com/rodrigops_tattoos/',
     bookingLabel: 'Send an enquiry',
@@ -93,11 +93,11 @@ export const faqs = [
   },
   {
     q: 'Do you do custom designs?',
-    a: 'Yes. Custom work is designed around your idea and the artist\'s style, so send through as much detail as you can.',
+    a: 'Yes. Send as much detail as you can about your idea, and the artist will design it in their own style.',
   },
   {
     q: 'Is a deposit required?',
-    a: 'Yes, always. Your deposit secures the appointment, and it is only confirmed once the deposit has been received. We\'re a fully cashless studio with no card machines on site, so any remaining balance is paid after your session by bank transfer to the same account you used for your deposit.',
+    a: 'Yes, always. Your appointment is confirmed once we receive the deposit. We\'re a fully cashless studio with no card machines on site, so you pay any remaining balance after your session by bank transfer to the same account you used for the deposit.',
   },
   {
     q: 'How should I prepare for my appointment?',

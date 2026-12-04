@@ -6,10 +6,9 @@ import { artists } from '../data/site';
 <section id="artists" aria-labelledby="artists-title">
   <div class="intro wrap">
     <span class="eyebrow">The artists</span>
-    <h2 id="artists-title">Two hands, <em>one studio</em></h2>
+    <h2 id="artists-title">Two artists, <em>one studio</em></h2>
     <p class="lede">
-      Every artist books and works independently. Find the style that speaks to you, then get in
-      touch with them directly.
+      Each artist books their own clients. Get in touch with the one whose style suits your idea.
     </p>
   </div>
   {artists.map((a, i) => <Artist artist={a} flip={i % 2 === 1} />)}

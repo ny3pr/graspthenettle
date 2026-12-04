@@ -3,7 +3,7 @@ import { artists, studio } from '../data/site';
 const steps = [
   ['Choose your artist', 'Pick the style that fits your idea.'],
   ['Send your idea', 'Include placement, rough size and any reference images.'],
-  ['Get it booked', 'Your artist replies with next steps and availability.'],
+  ['Pay the deposit', 'Your artist replies with questions and availability. Your appointment is confirmed once the deposit is paid.'],
 ];
 ---
 
@@ -11,7 +11,7 @@ const steps = [
   <div class="wrap">
     <div class="head reveal">
       <span class="eyebrow">How to book</span>
-      <h2 id="book-title">Let's make <em>something</em></h2>
+      <h2 id="book-title">Send an <em>enquiry</em></h2>
     </div>
 
     <ol class="steps">
@@ -48,7 +48,7 @@ const steps = [
     <p>
       <strong>{studio.name}</strong> · <a href={studio.mapUrl} target="_blank" rel="noopener noreferrer">{studio.address}</a>
     </p>
-    <p>Tue – Sat, 11am – 6pm</p>
+    <p>Tue to Sat, 11am to 6pm</p>
     <p>
       <a href={studio.instagram} target="_blank" rel="noopener noreferrer">@graspthenettle.tattoo</a>
     </p>
