@@ -1,0 +1,28 @@
+---
+import Artist from './Artist.astro';
+import { artists } from '../data/site';
+---
+
+<section id="artists" aria-labelledby="artists-title">
+  <div class="intro wrap">
+    <span class="eyebrow">The artists</span>
+    <h2 id="artists-title">Two hands, <em>one studio</em></h2>
+    <p class="lede">
+      Every artist books and works independently. Find the style that speaks to you, then get in
+      touch with them directly.
+    </p>
+  </div>
+  {artists.map((a, i) => <Artist artist={a} flip={i % 2 === 1} />)}
+</section>
+
+<style>
+  .intro {
+    padding-block: clamp(3.5rem, 8vw, 6rem) 1rem;
+  }
+  h2 em {
+    color: var(--rust);
+  }
+  section {
+    background: var(--cream);
+  }
+</style>

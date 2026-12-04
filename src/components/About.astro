@@ -1,0 +1,150 @@
+---
+import Botanical from './Botanical.astro';
+import { studio } from '../data/site';
+---
+
+<section class="about" id="about" aria-labelledby="about-title">
+  <div class="wrap grid">
+    <div class="art reveal" aria-hidden="true">
+      <div class="ring">
+        <Botanical motif="nettle" />
+      </div>
+    </div>
+    <div class="copy reveal">
+      <span class="eyebrow">About the studio</span>
+      <h2 id="about-title">Take hold firmly, <em>and it won't sting</em></h2>
+      <p>
+        The old saying goes that if you grasp a nettle with confidence, it can't hurt you. It's
+        how we like to think about tattooing: commit to the idea, trust your artist, and enjoy
+        the process.
+      </p>
+      <p>
+        Grasp the Nettle is a Cardiff studio shared by two artists with very different hands.
+        fowldriptattoo draws on folk art and traditional tattooing, with a love of British wildlife and
+        plants. rodrigops_tattoos works in rich, engraved blackwork. Both care about considered designs, a
+        relaxed room, and work that heals and ages well.
+      </p>
+      <dl class="facts">
+        <div>
+          <dt>Where</dt>
+          <dd>{studio.location}</dd>
+        </div>
+        {studio.address && (
+          <div>
+            <dt>Studio</dt>
+            <dd>
+              <a href={studio.mapUrl} target="_blank" rel="noopener noreferrer">{studio.address}</a>
+            </dd>
+          </div>
+        )}
+        <div>
+          <dt>Booking</dt>
+          <dd>Direct with each artist</dd>
+        </div>
+      </dl>
+      <div class="hours">
+        <h3>Opening hours</h3>
+        <table>
+          <tbody>
+            {studio.hours.map(([day, time]) => (
+              <tr class:list={{ closed: time === 'Closed' }}>
+                <th scope="row">{day}</th>
+                <td>{time}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    padding-block: clamp(4rem, 9vw, 7rem);
+    background: var(--cream);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: center;
+  }
+  .ring {
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--sage);
+    border: 2px solid var(--brown);
+    box-shadow: 8px 8px 0 var(--brown);
+    padding: 12%;
+    --line: #26331c;
+    --fa: #5c7c47;
+    --fb: #efe3c3;
+    position: relative;
+    overflow: hidden;
+  }
+  .ring::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgb(0 0 0 / 0.16) 1px, transparent 1.4px);
+    background-size: 6px 6px;
+  }
+  h2 em {
+    color: var(--rust);
+  }
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem 2.5rem;
+    margin: 2rem 0 0;
+    padding-top: 1.4rem;
+    border-top: 2px dashed var(--brown);
+  }
+  dt {
+    font-family: var(--font-display-sc);
+    letter-spacing: 0.12em;
+    color: var(--rust);
+    font-size: 0.9rem;
+  }
+  dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+  }
+  .hours {
+    margin-top: 1.8rem;
+    max-width: 24rem;
+  }
+  .hours h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  tr {
+    border-bottom: 1px dotted var(--brown);
+  }
+  th,
+  td {
+    padding: 0.3rem 0;
+    text-align: left;
+    font-weight: 400;
+  }
+  td {
+    text-align: right;
+  }
+  tr.closed {
+    opacity: 0.55;
+  }
+  @media (max-width: 820px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+    .art {
+      max-width: 320px;
+    }
+  }
+</style>

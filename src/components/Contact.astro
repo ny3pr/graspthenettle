@@ -1,0 +1,164 @@
+---
+import { artists, studio } from '../data/site';
+const steps = [
+  ['Choose your artist', 'Pick the style that fits your idea.'],
+  ['Send your idea', 'Include placement, rough size and any reference images.'],
+  ['Get it booked', 'Your artist replies with next steps and availability.'],
+];
+---
+
+<section class="book" id="book" aria-labelledby="book-title">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">How to book</span>
+      <h2 id="book-title">Let's make <em>something</em></h2>
+    </div>
+
+    <ol class="steps">
+      {steps.map(([t, d], i) => (
+        <li class="reveal" style={`--d:${i * 0.12}s`}>
+          <span>{i + 1}</span>
+          <h3>{t}</h3>
+          <p>{d}</p>
+        </li>
+      ))}
+    </ol>
+
+    <div class="contacts">
+      {artists.map((a) => (
+        <div class="contact reveal">
+          <h3>{a.name}</h3>
+          <p>{a.bookingNote}</p>
+          <a
+            class="btn"
+            href={a.bookingUrl}
+            {...(a.bookingUrl.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+          >
+            {a.bookingLabel}
+          </a>
+          <a class="ig" href={a.instagram} target="_blank" rel="noopener noreferrer">{a.handle}</a>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap row">
+    <p>
+      <strong>{studio.name}</strong> · <a href={studio.mapUrl} target="_blank" rel="noopener noreferrer">{studio.address}</a>
+    </p>
+    <p>Tue – Sat, 11am – 6pm</p>
+    <p>
+      <a href={studio.instagram} target="_blank" rel="noopener noreferrer">@graspthenettle.tattoo</a>
+    </p>
+    <p class="small">© {new Date().getFullYear()} {studio.name}</p>
+  </div>
+</footer>
+
+<style>
+  .book {
+    padding-block: clamp(4rem, 9vw, 7rem);
+    background: var(--green);
+    color: var(--cream);
+    border-top: 2px solid var(--brown);
+    position: relative;
+  }
+  .book::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgb(0 0 0 / 0.18) 1.2px, transparent 1.6px);
+    background-size: 8px 8px;
+    pointer-events: none;
+  }
+  .wrap {
+    position: relative;
+  }
+  .eyebrow {
+    color: var(--mustard);
+  }
+  h2 em {
+    color: var(--mustard);
+  }
+  .steps {
+    list-style: none;
+    padding: 0;
+    margin: 2.5rem 0 3rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.6rem;
+  }
+  .steps span {
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    background: var(--mustard);
+    color: var(--brown);
+    border: 2px solid var(--brown);
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    margin-bottom: 0.8rem;
+  }
+  .steps h3 {
+    font-size: 1.7rem;
+    margin-bottom: 0.3rem;
+  }
+  .steps p {
+    margin: 0;
+  }
+  .contacts {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.6rem;
+  }
+  .contact {
+    background: var(--cream);
+    color: var(--brown);
+    border: 2px solid var(--brown);
+    border-radius: 4px;
+    padding: 2rem;
+    box-shadow: 6px 6px 0 var(--brown);
+  }
+  .contact h3 {
+    font-size: 2.2rem;
+    margin-bottom: 0.4rem;
+  }
+  .contact .btn {
+    margin-top: 0.4rem;
+  }
+  .ig {
+    display: block;
+    margin-top: 1.1rem;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.2rem;
+  }
+  footer {
+    background: var(--brown);
+    color: var(--cream);
+    padding-block: 2rem;
+    border-top: 2px solid var(--brown);
+  }
+  footer .row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.6rem 2rem;
+  }
+  footer p {
+    margin: 0;
+  }
+  footer .small {
+    opacity: 0.7;
+    font-size: 0.9rem;
+  }
+  @media (max-width: 760px) {
+    .steps,
+    .contacts {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

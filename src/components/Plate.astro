@@ -1,0 +1,88 @@
+---
+import Botanical from './Botanical.astro';
+
+interface Props {
+  motif: string;
+  tone?: 'cream' | 'rust' | 'mustard' | 'green' | 'brown' | 'ink';
+  caption?: string;
+  ratio?: string;
+  delay?: number;
+}
+const { motif, tone = 'cream', caption, ratio = '4 / 5', delay = 0 } = Astro.props;
+---
+
+<figure class={`plate tone-${tone}`} style={`--ratio:${ratio};--sway-delay:-${delay}s`}>
+  <div class="plate-art">
+    <span class="corner tl"></span><span class="corner tr"></span>
+    <span class="corner bl"></span><span class="corner br"></span>
+    <div class="motif"><Botanical motif={motif} /></div>
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .plate {
+    margin: 0;
+    --bg: var(--cream);
+    --line: var(--brown);
+    --fa: var(--mustard);
+    --fb: var(--rust);
+  }
+  .tone-cream { --bg: #efe3c3; --line: #3a2016; --fa: #d4a12e; --fb: #a23b22; }
+  .tone-rust { --bg: #a23b22; --line: #2a1209; --fa: #efe3c3; --fb: #d4a12e; }
+  .tone-mustard { --bg: #d4a12e; --line: #3a2016; --fa: #efe3c3; --fb: #a23b22; }
+  .tone-green { --bg: #a9b98a; --line: #26331c; --fa: #5c7c47; --fb: #efe3c3; }
+  .tone-brown { --bg: #3a2016; --line: #efe3c3; --fa: #a23b22; --fb: #d4a12e; --sky: #3a2016; --star: #efe3c3; }
+  .tone-ink { --bg: #16110f; --line: #efe3c3; --fa: #a23b22; --fb: #2c2420; --sky: #16110f; --star: #efe3c3; }
+
+  .plate-art {
+    position: relative;
+    aspect-ratio: var(--ratio);
+    background: var(--bg);
+    border: 2px solid var(--brown);
+    border-radius: 4px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    box-shadow: 5px 5px 0 var(--brown);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+  }
+  /* halftone texture */
+  .plate-art::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgb(0 0 0 / 0.16) 1px, transparent 1.4px);
+    background-size: 6px 6px;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+  }
+  .plate:hover .plate-art {
+    transform: translate(-2px, -2px);
+    box-shadow: 8px 8px 0 var(--brown);
+  }
+  .motif {
+    width: 70%;
+    max-width: 260px;
+    aspect-ratio: 1;
+    position: relative;
+  }
+  .corner {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--line);
+    opacity: 0.7;
+  }
+  .tl { top: 10px; left: 10px; border-right: 0; border-bottom: 0; }
+  .tr { top: 10px; right: 10px; border-left: 0; border-bottom: 0; }
+  .bl { bottom: 10px; left: 10px; border-right: 0; border-top: 0; }
+  .br { bottom: 10px; right: 10px; border-left: 0; border-top: 0; }
+  figcaption {
+    margin-top: 0.8rem;
+    font-family: var(--font-display-sc);
+    letter-spacing: 0.08em;
+    font-size: 0.95rem;
+    color: var(--brown);
+  }
+</style>

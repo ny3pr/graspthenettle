@@ -1,0 +1,106 @@
+---
+import Plate from './Plate.astro';
+import { studio } from '../data/site';
+---
+
+<section class="hero" id="top">
+  <div class="wrap grid">
+    <div class="copy reveal">
+      <span class="eyebrow">{studio.tagline}</span>
+      <h1>Grasp the <em>Nettle</em></h1>
+      <p class="lede">
+        A Cardiff tattoo studio where bold, nature-rooted traditional and dense, dramatic blackwork
+        share the same walls. Two artists, two distinct hands, one wild garden.
+      </p>
+      <div class="cta">
+        <a class="btn" href="#artists">Meet the artists</a>
+        <a class="btn ghost" href="#book">How to book</a>
+      </div>
+    </div>
+
+    <div class="collage" aria-hidden="true">
+      <div class="p1 reveal" style="--d:0.1s"><Plate motif="nettle" tone="green" ratio="4 / 5" /></div>
+      <div class="p2 reveal" style="--d:0.3s"><Plate motif="frog" tone="rust" ratio="1 / 1" delay={2} /></div>
+      <div class="p3 reveal" style="--d:0.5s"><Plate motif="mushroom" tone="cream" ratio="1 / 1" delay={4} /></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    background: var(--mustard);
+    border-bottom: 2px solid var(--brown);
+    overflow: hidden;
+    position: relative;
+    padding-block: clamp(3rem, 8vw, 6rem);
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgb(58 32 22 / 0.22) 1.2px, transparent 1.6px);
+    background-size: 8px 8px;
+    mask-image: linear-gradient(100deg, black, transparent 70%);
+    -webkit-mask-image: linear-gradient(100deg, black, transparent 70%);
+  }
+  .grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+  .eyebrow {
+    color: var(--brown);
+  }
+  h1 {
+    font-size: clamp(3.4rem, 10vw, 7rem);
+    margin-bottom: 1.4rem;
+    color: var(--brown);
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--rust-deep);
+  }
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.8rem;
+  }
+  .collage {
+    position: relative;
+    aspect-ratio: 1 / 1.05;
+  }
+  .p1 {
+    position: absolute;
+    left: 10%;
+    top: 0;
+    width: 58%;
+    rotate: -3deg;
+  }
+  .p2 {
+    position: absolute;
+    right: 0;
+    top: 22%;
+    width: 38%;
+    rotate: 4deg;
+  }
+  .p3 {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 40%;
+    rotate: -5deg;
+  }
+  @media (max-width: 820px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+    .collage {
+      max-width: 440px;
+      width: 100%;
+      margin-inline: auto;
+    }
+  }
+</style>

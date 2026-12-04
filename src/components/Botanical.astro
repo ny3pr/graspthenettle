@@ -1,0 +1,349 @@
+---
+// Hand-built botanical motifs used as tasteful stand-ins for photography and flash.
+interface Props {
+  motif: string;
+  class?: string;
+}
+const { motif, class: cls = '' } = Astro.props;
+
+const r = (n: number) => Math.round(n * 10) / 10;
+const deg = (rad: number) => (rad * 180) / Math.PI;
+
+// Serrated nettle-style leaf, base at origin, tip pointing up (-y).
+function serratedLeaf(L: number, W: number, teeth = 7) {
+  const steps = teeth * 2;
+  const side = (s: number) => {
+    const pts: string[] = [];
+    for (let i = 1; i < steps; i++) {
+      const t = i / steps;
+      const base = Math.sin(Math.PI * Math.pow(t, 0.75)) * W;
+      const x = s * base * (i % 2 ? 1.2 : 0.88);
+      pts.push(`${r(x)} ${r(-L * t)}`);
+    }
+    return pts;
+  };
+  const left = side(-1);
+  const right = side(1).reverse();
+  return `M0 0 L${left.join(' L')} L0 ${-L} L${right.join(' L')} Z`;
+}
+
+const NL = 64;
+const NW = 24;
+const nettleLeafPath = serratedLeaf(NL, NW);
+const veinPath = [0.28, 0.5, 0.72]
+  .map((t) => {
+    const y = -NL * t;
+    const y2 = -NL * (t + 0.14);
+    return `M0 ${r(y)} L${r(-NW * 0.75)} ${r(y2)} M0 ${r(y)} L${r(NW * 0.75)} ${r(y2)}`;
+  })
+  .join(' ');
+const nettleLeaves = [
+  { y: 170, a: -72, s: 0.95 },
+  { y: 170, a: 72, s: 0.95 },
+  { y: 128, a: -58, s: 0.8 },
+  { y: 128, a: 58, s: 0.8 },
+  { y: 90, a: -44, s: 0.62 },
+  { y: 90, a: 44, s: 0.62 },
+  { y: 60, a: 0, s: 0.6 },
+];
+
+// Fern: leaflets placed along a quadratic curve.
+const P0 = [100, 192], P1 = [52, 118], P2 = [116, 26];
+const fernLeaflets = Array.from({ length: 12 }, (_, i) => {
+  const t = 0.16 + (i / 11) * 0.8;
+  const x = (1 - t) ** 2 * P0[0] + 2 * (1 - t) * t * P1[0] + t ** 2 * P2[0];
+  const y = (1 - t) ** 2 * P0[1] + 2 * (1 - t) * t * P1[1] + t ** 2 * P2[1];
+  const dx = 2 * (1 - t) * (P1[0] - P0[0]) + 2 * t * (P2[0] - P1[0]);
+  const dy = 2 * (1 - t) * (P1[1] - P0[1]) + 2 * t * (P2[1] - P1[1]);
+  const rot = deg(Math.atan2(dy, dx)) + 90;
+  const s = 1.15 - t * 0.7;
+  return { x: r(x), y: r(y), rot: r(rot), s: r(s) };
+});
+
+// Thorn ring
+const thorns = Array.from({ length: 18 }, (_, i) => {
+  const a = (i / 18) * Math.PI * 2;
+  const rr = 53;
+  return `translate(${r(100 + rr * Math.cos(a))} ${r(100 + rr * Math.sin(a))}) rotate(${r(deg(a) + 90 + (i % 2 ? 24 : -24))})`;
+});
+
+// Four-point sparkle star centred on cx, cy.
+const star = (cx: number, cy: number, R: number, k = 0.22) => {
+  const pts = Array.from({ length: 8 }, (_, i) => {
+    const a = (i / 8) * Math.PI * 2 - Math.PI / 2;
+    const rad = i % 2 ? R * k : R;
+    return `${r(cx + rad * Math.cos(a))} ${r(cy + rad * Math.sin(a))}`;
+  });
+  return `M${pts.join(' L')} Z`;
+};
+
+// Broken chain: alternating face-on and edge-on links along a diagonal.
+const chainLinks = [
+  { x: 48, y: 156, face: true },
+  { x: 72, y: 132, face: false },
+  { x: 96, y: 108, face: true },
+  { x: 120, y: 84, face: false },
+];
+---
+
+<svg
+  class:list={['botanical', cls]}
+  viewBox="0 0 200 200"
+  role="img"
+  aria-hidden="true"
+  focusable="false"
+>
+  <g class="sway">
+    {motif === 'nettle' && (
+      <>
+        <path class="fn" d="M100 194 C 96 150 104 100 100 60" />
+        {nettleLeaves.map((l) => (
+          <g transform={`translate(100 ${l.y}) rotate(${l.a}) scale(${l.s})`}>
+            <path class="fn thin" d="M0 0 L0 -12" />
+            <g transform="translate(0 -12)">
+              <path class="fa" d={nettleLeafPath} />
+              <path class="fn thin" d={`M0 0 L0 ${-NL * 0.92}`} />
+              <path class="fn thin" d={veinPath} />
+            </g>
+          </g>
+        ))}
+        <path class="fn thin" d="M70 196 C 85 186 92 190 100 194 C 108 190 118 186 132 196" />
+      </>
+    )}
+
+    {motif === 'fern' && (
+      <>
+        <path class="fn" d={`M${P0[0]} ${P0[1]} Q ${P1[0]} ${P1[1]} ${P2[0]} ${P2[1]}`} />
+        {fernLeaflets.map((f) => (
+          <>
+            <path
+              class="fa"
+              transform={`translate(${f.x} ${f.y}) rotate(${f.rot + 68}) scale(${f.s})`}
+              d="M0 0 C 9 -6 11 -20 0 -34 C -11 -20 -9 -6 0 0Z"
+            />
+            <path
+              class="fb"
+              transform={`translate(${f.x} ${f.y}) rotate(${f.rot - 68}) scale(${f.s})`}
+              d="M0 0 C 9 -6 11 -20 0 -34 C -11 -20 -9 -6 0 0Z"
+            />
+          </>
+        ))}
+        <circle class="fb" cx="116" cy="26" r="5" />
+      </>
+    )}
+
+    {motif === 'mushroom' && (
+      <>
+        <path class="fn thin" d="M30 184 C 50 176 54 180 66 184 M138 186 C 150 176 158 178 172 184 M90 188 C 98 180 104 182 112 188" />
+        <path class="fb" d="M82 112 C 86 140 78 162 70 184 L130 184 C 122 162 114 140 118 112 Z" />
+        <path class="fn thin" d="M88 140 C 100 146 112 146 118 140" />
+        <path class="fa" d="M36 112 C 34 48 166 48 164 112 C 140 124 60 124 36 112 Z" />
+        <circle class="fb" cx="72" cy="84" r="9" />
+        <circle class="fb" cx="102" cy="68" r="7" />
+        <circle class="fb" cx="130" cy="86" r="10" />
+        <circle class="fb" cx="92" cy="100" r="5" />
+        <circle class="fb" cx="148" cy="106" r="5" />
+        <circle class="fb" cx="54" cy="104" r="4" />
+        <path class="fn thin" d="M60 116 Q 66 122 72 119 M88 121 Q 96 127 104 122 M122 120 Q 130 123 138 116" />
+        <path class="fa" d="M140 178 C 138 160 176 160 174 178 Z" />
+        <path class="fb" d="M152 178 C 152 184 160 184 160 178" />
+      </>
+    )}
+
+    {motif === 'frog' && (
+      <>
+        <ellipse class="fa" cx="100" cy="184" rx="76" ry="10" />
+        <path class="fn thin" d="M100 184 L 140 178" />
+        <path class="fa" d="M52 150 C 22 150 22 184 54 182 C 70 181 74 170 70 158 Z" />
+        <path class="fa" d="M148 150 C 178 150 178 184 146 182 C 130 181 126 170 130 158 Z" />
+        <ellipse class="fa" cx="100" cy="140" rx="46" ry="40" />
+        <ellipse class="fb" cx="100" cy="152" rx="26" ry="24" />
+        <path class="fn thin" d="M70 156 C 66 170 62 178 56 182 M130 156 C 134 170 138 178 144 182" />
+        <ellipse class="fa" cx="100" cy="100" rx="42" ry="26" />
+        <circle class="fa" cx="73" cy="78" r="14" />
+        <circle class="fa" cx="127" cy="78" r="14" />
+        <circle class="fb" cx="73" cy="78" r="8" />
+        <circle class="fb" cx="127" cy="78" r="8" />
+        <circle class="ln" cx="75" cy="79" r="4" />
+        <circle class="ln" cx="125" cy="79" r="4" />
+        <path class="fn" d="M68 108 Q 100 128 132 108" />
+        <circle class="ln" cx="92" cy="94" r="1.6" />
+        <circle class="ln" cx="108" cy="94" r="1.6" />
+        <circle class="fb" cx="86" cy="132" r="4" />
+        <circle class="fb" cx="112" cy="128" r="5" />
+        <circle class="fb" cx="120" cy="146" r="3.5" />
+      </>
+    )}
+
+    {motif === 'moth' && (
+      <>
+        {[1, -1].map((s) => (
+          <g transform={s === 1 ? '' : 'translate(200 0) scale(-1 1)'}>
+            <path class="fa" d="M102 92 C 122 38 176 26 186 58 C 192 84 152 100 104 106 Z" />
+            <path class="fb" d="M104 108 C 152 110 176 132 162 158 C 150 178 118 162 104 120 Z" />
+            <path class="fn thin" d="M106 100 C 130 82 150 72 170 62 M108 114 C 130 122 146 134 156 150" />
+            <circle class="fb" cx="152" cy="68" r="9" />
+            <circle class="ln" cx="152" cy="68" r="3.5" />
+            <circle class="fa" cx="138" cy="138" r="6" />
+            <path class="fn" d="M98 66 C 92 46 82 40 70 38" />
+          </g>
+        ))}
+        <ellipse class="fb" cx="100" cy="112" rx="7" ry="34" />
+        <circle class="fa" cx="100" cy="72" r="8" />
+        <path class="fn thin" d="M94 100 L106 100 M94 112 L106 112 M95 124 L105 124" />
+      </>
+    )}
+
+    {motif === 'thorn' && (
+      <>
+        <ellipse class="fn" cx="100" cy="100" rx="55" ry="50" transform="rotate(22 100 100)" />
+        <ellipse class="fn" cx="100" cy="100" rx="49" ry="45" transform="rotate(-28 100 100)" />
+        {thorns.map((t) => (
+          <path class="fb" transform={t} d="M-4.5 0 L0 -17 L4.5 0 Z" />
+        ))}
+        <path class="fa" d="M150 150 C 142 136 162 130 168 142 C 176 156 156 172 142 160 C 132 150 142 140 152 144" />
+        <path class="fn thin" d="M158 150 C 156 146 160 144 162 148" />
+        <path class="fn thin" d="M148 168 C 138 176 128 176 122 170 C 130 164 142 164 148 168 Z" />
+      </>
+    )}
+
+    {motif === 'arch' && (
+      <>
+        <path class="sky" d="M54 186 V84 C54 24 146 24 146 84 V186 Z" />
+        <path class="star" d={star(100, 70, 15)} />
+        <path class="star" d={star(78, 104, 6)} />
+        <path class="star" d={star(124, 96, 5)} />
+        <path class="star" d={star(116, 128, 4)} />
+        <path class="fa" d="M54 186 V170 H76 V154 H98 V138 H120 V122 H142 V138 H164 V186 Z" />
+        <path class="fn thin" d="M76 170 H164 M98 154 H164 M120 138 H164" />
+        <path class="fn thin" d="M30 192 H170" />
+      </>
+    )}
+
+    {motif === 'amphora' && (
+      <>
+        <path class="fa" d="M78 32 H122 L118 44 H82 Z" />
+        <path class="fn" d="M88 50 C56 48 52 88 80 92 M112 50 C144 48 148 88 120 92" />
+        <path class="fa" d="M88 44 C88 62 86 70 78 82 C60 102 62 140 84 156 V166 H116 V156 C138 140 140 102 122 82 C114 70 112 62 112 44 Z" />
+        <path class="fa" d="M78 166 H122 L118 180 H82 Z" />
+        <path class="fn thin" d="M70 104 H130 M66 132 H134" />
+        <path class="fb" d="M100 108 L108 118 L100 128 L92 118 Z" />
+        <path class="fb" d="M78 108 L82 112 L78 116 L74 112 Z M122 108 L126 112 L122 116 L118 112 Z" />
+        <path class="fn thin" d="M70 140 L77 146 L84 140 L91 146 L98 140 L105 146 L112 140 L119 146 L126 140" />
+      </>
+    )}
+
+    {motif === 'eye' && (
+      <>
+        <path class="fn thin" d="M100 26 V44 M60 36 L68 52 M140 36 L132 52 M30 58 L46 66 M170 58 L154 66" />
+        <path class="fa" d="M18 96 C 56 54 144 54 182 96 C 144 138 56 138 18 96 Z" />
+        <path class="fn thin" d="M34 88 C 66 60 134 60 166 88" />
+        <circle class="fb" cx="100" cy="96" r="25" />
+        <circle class="sky" cx="100" cy="96" r="10" />
+        <circle class="star" cx="93" cy="89" r="3.5" />
+        <path class="fn thin" d="M100 71 V77 M100 115 V121 M75 96 H81 M119 96 H125" />
+        <path class="sky" d="M100 136 C 92 152 91 164 100 170 C 109 164 108 152 100 136 Z" />
+        <path class="sky" d="M70 124 C 66 134 66 142 70 146 C 75 142 75 134 70 124 Z" />
+        <path class="sky" d="M130 124 C 126 134 126 142 130 146 C 135 142 135 134 130 124 Z" />
+        <path class="sky" d="M100 178 C 97 184 97 188 100 190 C 103 188 103 184 100 178 Z" />
+      </>
+    )}
+
+    {motif === 'goblet' && (
+      <>
+        <path class="fa" d="M58 40 H142 C142 84 120 106 100 108 C80 106 58 84 58 40 Z" />
+        <path class="fb" d="M62 58 H138 C134 86 118 102 100 104 C82 102 66 86 62 58 Z" />
+        <path class="sky" d="M66 40 V80 C66 88 76 88 76 80 V44 Z" />
+        <path class="sky" d="M126 40 V64 C126 70 134 70 134 64 V44 Z" />
+        <path class="sky" d="M42 74 C 38 84 38 92 42 96 C 47 92 47 84 42 74 Z" />
+        <path class="fn" d="M100 108 V156" />
+        <ellipse class="fa" cx="100" cy="132" rx="11" ry="7" />
+        <path class="fa" d="M66 180 C 76 158 124 158 134 180 Z" />
+        <path class="fn thin" d="M76 172 H124" />
+        <path class="sky" d="M150 138 C 144 150 143 160 150 166 C 157 160 156 150 150 138 Z" />
+      </>
+    )}
+
+    {motif === 'chain' && (
+      <>
+        {chainLinks.map((l) =>
+          l.face ? (
+            <g transform={`translate(${l.x} ${l.y}) rotate(-45)`}>
+              <ellipse class="fa" rx="24" ry="13" />
+              <ellipse class="bg" rx="14" ry="5.5" />
+            </g>
+          ) : (
+            <g transform={`translate(${l.x} ${l.y}) rotate(-45)`}>
+              <ellipse class="fb" rx="24" ry="6" />
+            </g>
+          ),
+        )}
+        <g transform="translate(150 54) rotate(-45)">
+          <path class="fa" d="M-24 0 A24 13 0 0 1 8 -12 L2 -4 A14 5.5 0 0 0 -14 0 A14 5.5 0 0 0 -8 4 L-12 12 A24 13 0 0 1 -24 0 Z" />
+        </g>
+        <path class="star" d={star(150, 112, 7)} />
+        <path class="fn thin" d="M134 60 L128 40 M164 72 L176 62 M146 44 L150 28" />
+        <path class="fa" d="M30 176 C 42 182 56 184 70 180 L66 192 C 52 196 38 194 26 188 Z" />
+      </>
+    )}
+  </g>
+</svg>
+
+<style>
+  .botanical {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    stroke: var(--line, #3a2016);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+  }
+  .botanical :global(.thin) {
+    stroke-width: 1.8;
+  }
+  .botanical :global(.fa) {
+    fill: var(--fa, #d4a12e);
+  }
+  .botanical :global(.fb) {
+    fill: var(--fb, #a23b22);
+  }
+  .botanical :global(.ln) {
+    fill: var(--line, #3a2016);
+    stroke: none;
+  }
+  .botanical :global(.fn) {
+    fill: none;
+  }
+  .botanical :global(.sky) {
+    fill: var(--sky, var(--line, #3a2016));
+  }
+  .botanical :global(.star) {
+    fill: var(--star, var(--bg, #efe3c3));
+    stroke: none;
+  }
+  .botanical :global(.bg) {
+    fill: var(--bg, #efe3c3);
+  }
+  .sway {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: sway 7s ease-in-out infinite alternate;
+    animation-delay: var(--sway-delay, 0s);
+  }
+  @keyframes sway {
+    from {
+      transform: rotate(-1.8deg);
+    }
+    to {
+      transform: rotate(1.8deg);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sway {
+      animation: none;
+    }
+  }
+</style>
