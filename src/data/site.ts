@@ -41,7 +41,7 @@ export const artists: Artist[] = [
     style: 'Nature-inspired traditional',
     blurb:
       'fowldriptattoo is a tattoo artist based in Cardiff, Wales. The work is mostly inspired by folk art and traditional tattooing. Wildlife and plants are some of the favourite subjects, and one of the goals is to tattoo as many living things from across the British Isles as possible!',
-    specialities: ['Folk art & traditional', 'Wildlife & plants', 'Colour'],
+    specialities: ['Folk art & traditional', 'Wildlife & plants', 'Flash & custom', 'Colour'],
     instagram: 'https://www.instagram.com/fowldriptattoo/',
     bookingLabel: 'Email fowldriptattoo',
     bookingUrl: 'mailto:fowldrip@gmail.com',
@@ -57,7 +57,7 @@ export const artists: Artist[] = [
     style: 'Blackwork · vegan tattoo',
     blurb:
       'Blackwork in the style of old engravings: statues, architecture, thorns and mythology, sometimes with a touch of red. Large pieces and repeatable designs, using vegan materials.',
-    specialities: ['Blackwork', 'Large pieces', 'Repeatable designs', 'Freehand'],
+    specialities: ['Blackwork', 'Large pieces', 'Flash & custom', 'Freehand'],
     instagram: 'https://www.instagram.com/rodrigops_tattoos/',
     bookingLabel: 'Send an enquiry',
     bookingUrl: 'https://form.jotform.com/233196035075354',
@@ -107,8 +107,8 @@ export const faqs = [
     a: 'Each artist books individually. Use the booking button on their profile, which opens their enquiry form or email. Include your idea (or ask for suggestions), size and placement, plus your name and pronouns if you\'re emailing. Your artist will reply with questions and booking info.',
   },
   {
-    q: 'Do you do custom designs?',
-    a: 'Yes. Send as much detail as you can about your idea, and the artist will design it in their own style.',
+    q: 'Do you do flash and custom designs?',
+    a: 'Yes, every artist does both. For custom work, send as much detail as you can about your idea and the artist will design it in their own style. If you like a flash design, ask about it when you enquire.',
   },
   {
     q: 'Is a deposit required?',
