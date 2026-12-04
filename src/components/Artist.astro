@@ -8,10 +8,13 @@ interface Props {
 }
 const { artist, flip = false } = Astro.props;
 
-const tones =
-  artist.tone === 'green'
-    ? (['green', 'mustard', 'cream'] as const)
-    : (['ink', 'rust', 'brown'] as const);
+const tones = (
+  {
+    green: ['green', 'mustard', 'cream'],
+    ink: ['ink', 'rust', 'brown'],
+    bright: ['blue', 'cream', 'rust'],
+  } as const
+)[artist.tone];
 const isExternal = artist.bookingUrl.startsWith('http');
 ---
 
@@ -58,8 +61,14 @@ const isExternal = artist.bookingUrl.startsWith('http');
     background: var(--paper);
     --on: var(--brown);
   }
+  .artist.bright {
+    background: var(--mustard);
+    --on: var(--brown);
+  }
+  .artist.bright .eyebrow {
+    color: var(--brown);
+  }
   .artist.ink {
-    background: #17110e;
     --on: var(--cream);
     color: var(--cream);
   }

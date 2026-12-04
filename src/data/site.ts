@@ -30,7 +30,7 @@ export type Artist = {
   bookingUrl: string;
   bookingNote: string;
   motifs: string[];
-  tone: 'green' | 'ink';
+  tone: 'green' | 'ink' | 'bright';
 };
 
 export const artists: Artist[] = [
@@ -65,6 +65,21 @@ export const artists: Artist[] = [
     motifs: ['arch', 'amphora', 'eye', 'goblet'],
     tone: 'ink',
   },
+  {
+    id: 'me-tattoo-good',
+    name: 'me.tattoo.good',
+    handle: '@me.tattoo.good',
+    style: 'Colourful illustrative',
+    blurb:
+      'Colourful character and illustrative tattoos: Pokémon, quirky flash and custom designs.',
+    specialities: ['Colour illustration', 'Characters', 'Pokémon', 'Flash & custom'],
+    instagram: 'https://www.instagram.com/me.tattoo.good/',
+    bookingLabel: 'Book online',
+    bookingUrl: 'https://forms.gle/NEUoNE7wqhoKq5fQ8',
+    bookingNote: 'Bookings are made through the online form.',
+    motifs: ['critter', 'owl', 'bolt'],
+    tone: 'bright',
+  },
 ];
 
 export const aftercare = [
@@ -89,7 +104,7 @@ export const aftercare = [
 export const faqs = [
   {
     q: 'How do I book?',
-    a: 'Each artist books individually. fowldriptattoo takes enquiries by email (fowldrip@gmail.com): include your name and pronouns, your idea or ask for suggestions, plus size and placement, and you\'ll get a reply within a few days with questions and booking info. rodrigops_tattoos takes enquiries through the online form.',
+    a: 'Each artist books individually. Use the booking button on their profile, which opens their enquiry form or email. Include your idea (or ask for suggestions), size and placement, plus your name and pronouns if you\'re emailing. Your artist will reply with questions and booking info.',
   },
   {
     q: 'Do you do custom designs?',

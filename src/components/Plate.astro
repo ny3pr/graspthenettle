@@ -3,7 +3,7 @@ import Botanical from './Botanical.astro';
 
 interface Props {
   motif: string;
-  tone?: 'cream' | 'rust' | 'mustard' | 'green' | 'brown' | 'ink';
+  tone?: 'cream' | 'rust' | 'mustard' | 'green' | 'brown' | 'ink' | 'blue';
   caption?: string;
   ratio?: string;
   delay?: number;
@@ -31,6 +31,7 @@ const { motif, tone = 'cream', caption, ratio = '4 / 5', delay = 0 } = Astro.pro
   .tone-cream { --bg: #efe3c3; --line: #3a2016; --fa: #d4a12e; --fb: #a23b22; }
   .tone-rust { --bg: #a23b22; --line: #2a1209; --fa: #efe3c3; --fb: #d4a12e; }
   .tone-mustard { --bg: #d4a12e; --line: #3a2016; --fa: #efe3c3; --fb: #a23b22; }
+  .tone-blue { --bg: #9dc0d2; --line: #1f3340; --fa: #f3d35c; --fb: #e0705a; }
   .tone-green { --bg: #a9b98a; --line: #26331c; --fa: #5c7c47; --fb: #efe3c3; }
   .tone-brown { --bg: #3a2016; --line: #efe3c3; --fa: #a23b22; --fb: #d4a12e; --sky: #3a2016; --star: #efe3c3; }
   .tone-ink { --bg: #16110f; --line: #efe3c3; --fa: #a23b22; --fb: #2c2420; --sky: #16110f; --star: #efe3c3; }

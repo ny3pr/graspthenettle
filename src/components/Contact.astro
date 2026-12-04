@@ -111,7 +111,7 @@ const steps = [
   }
   .contacts {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
     gap: 1.6rem;
   }
   .contact {
@@ -123,7 +123,8 @@ const steps = [
     box-shadow: 6px 6px 0 var(--brown);
   }
   .contact h3 {
-    font-size: 2.2rem;
+    font-size: 1.9rem;
+    overflow-wrap: anywhere;
     margin-bottom: 0.4rem;
   }
   .contact .btn {

@@ -286,6 +286,65 @@ const chainLinks = [
         <path class="fa" d="M30 176 C 42 182 56 184 70 180 L66 192 C 52 196 38 194 26 188 Z" />
       </>
     )}
+
+    {motif === 'critter' && (
+      <>
+        <path class="fn thin" d="M148 140 C 178 134 182 104 164 94" />
+        <circle class="fb" cx="164" cy="92" r="6" />
+        <path class="fa" d="M62 90 L54 40 L98 68 Z" />
+        <path class="fa" d="M138 90 L146 40 L102 68 Z" />
+        <path class="fb" d="M64 76 L61 56 L80 68 Z M136 76 L139 56 L120 68 Z" />
+        <ellipse class="fa" cx="100" cy="122" rx="56" ry="50" />
+        <ellipse class="bg" cx="100" cy="140" rx="30" ry="26" />
+        <ellipse class="fa" cx="76" cy="176" rx="16" ry="8" />
+        <ellipse class="fa" cx="124" cy="176" rx="16" ry="8" />
+        <circle class="bg" cx="78" cy="106" r="12" />
+        <circle class="bg" cx="122" cy="106" r="12" />
+        <circle class="sky" cx="80" cy="108" r="6" />
+        <circle class="sky" cx="120" cy="108" r="6" />
+        <circle class="star" cx="82" cy="105" r="2" />
+        <circle class="star" cx="122" cy="105" r="2" />
+        <circle class="fb" cx="60" cy="128" r="7" />
+        <circle class="fb" cx="140" cy="128" r="7" />
+        <path class="fn thin" d="M92 126 Q 96 132 100 126 Q 104 132 108 126" />
+        <path class="star" d={star(34, 64, 10)} />
+        <path class="star" d={star(172, 52, 7)} />
+      </>
+    )}
+
+    {motif === 'owl' && (
+      <>
+        <path class="fa" d="M60 76 L64 38 L92 62 Z" />
+        <path class="fa" d="M140 76 L136 38 L108 62 Z" />
+        <path class="fa" d="M52 116 C 36 138 44 170 68 170 L72 120 Z" />
+        <path class="fa" d="M148 116 C 164 138 156 170 132 170 L128 120 Z" />
+        <ellipse class="fa" cx="100" cy="112" rx="50" ry="58" />
+        <ellipse class="bg" cx="100" cy="138" rx="30" ry="32" />
+        <path class="fn thin" d="M86 130 L100 138 L114 130 M86 146 L100 154 L114 146" />
+        <circle class="fb" cx="76" cy="90" r="20" />
+        <circle class="fb" cx="124" cy="90" r="20" />
+        <circle class="bg" cx="76" cy="90" r="12" />
+        <circle class="bg" cx="124" cy="90" r="12" />
+        <circle class="sky" cx="78" cy="92" r="6" />
+        <circle class="sky" cx="122" cy="92" r="6" />
+        <path class="fb" d="M93 104 L107 104 L100 118 Z" />
+        <path class="fn thin" d="M84 172 V182 M92 172 V182 M108 172 V182 M116 172 V182" />
+        <path class="star" d={star(30, 50, 8)} />
+        <path class="star" d={star(172, 70, 6)} />
+      </>
+    )}
+
+    {motif === 'bolt' && (
+      <>
+        <path class="fa" d="M116 22 L58 112 H96 L80 180 L146 80 H108 Z" />
+        <path class="fn thin" d="M110 40 L84 96" />
+        <path class="star" d={star(40, 54, 12)} />
+        <path class="star" d={star(160, 150, 10)} />
+        <path class="star" d={star(158, 44, 6)} />
+        <circle class="fb" cx="46" cy="150" r="6" />
+        <circle class="fb" cx="168" cy="102" r="4" />
+      </>
+    )}
   </g>
 </svg>
 
