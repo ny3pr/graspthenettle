@@ -1,3 +1,7 @@
 import { defineConfig } from 'astro/config';
 
-export default defineConfig({});
+// Served from https://ny3pr.github.io/graspthenettle/. Remove `base` when using a custom domain.
+export default defineConfig({
+  site: 'https://ny3pr.github.io',
+  base: '/graspthenettle',
+});
